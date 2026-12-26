@@ -1,0 +1,6 @@
+{
+  "name": "مغازه‌ی عمو اختاپوس",
+  "description": "بازی تعاملی و تصویری آموزش تفاوت دسته‌بندی و پیش‌بینی عددی برای کودکان در مغازه‌ی دریایی عمو اختاپوس.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

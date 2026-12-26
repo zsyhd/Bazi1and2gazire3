@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #FDF6E9;
+  --wood: #D99B66;
+  --wood-dark: #B57642;
+  --teal: #2A9D8F;
+  --aqua: #6EC5B8;
+  --coral: #E76F51;
+  --mustard: #F4A261;
+  --gold: #E9C46A;
+  --ink: #1B3B4B;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+/* Tactile Squishy Pop Buttons — hard zero-blur ink shadow */
+.btn-squishy {
+  border: 3px solid var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  transition: transform 90ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 90ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-squishy:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--ink);
+}
+
+.btn-squishy:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.btn-squishy:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.btn-squishy:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Staggered shelf entrance */
+@keyframes shelfPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-shelf-pop {
+  animation: shelfPopIn 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Character Squash & Stretch Entrance */
+@keyframes customerBounceIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-80px) scaleX(1.16) scaleY(0.84);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(8px) scaleX(0.91) scaleY(1.1);
+  }
+  80% {
+    transform: translateX(-3px) scaleX(1.04) scaleY(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1) scaleY(1);
+  }
+}
+
+.animate-customer-enter {
+  transform-origin: bottom center;
+  animation: customerBounceIn 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Stepped Storybook Idle Breathing (±1.4% bottom center, 12fps feel) */
+@keyframes idleBreath {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(1.012) scaleY(0.986);
+  }
+}
+
+.animate-idle-breath {
+  transform-origin: bottom center;
+  animation: idleBreath 2.6s steps(12, end) infinite;
+}
+
+/* Success Elastic Jump */
+@keyframes happyBounce {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  20% {
+    transform: translateY(4px) scaleX(1.14) scaleY(0.86);
+  }
+  48% {
+    transform: translateY(-20px) scaleX(0.9) scaleY(1.12);
+  }
+  72% {
+    transform: translateY(2px) scaleX(1.08) scaleY(0.93);
+  }
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+}
+
+.animate-happy-bounce {
+  transform-origin: bottom center;
+  animation: happyBounce 620ms cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+/* Damped Pixel Error Shake */
+@keyframes dampedShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-7px, -2px) rotate(-2.5deg); }
+  30% { transform: translate(6px, 2px) rotate(2deg); }
+  45% { transform: translate(-5px, -1px) rotate(-1.5deg); }
+  65% { transform: translate(3px, 1px) rotate(1deg); }
+  82% { transform: translate(-2px, 0) rotate(-0.5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-damped-shake {
+  animation: dampedShake 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Clue bubble gentle float (stepped) */
+@keyframes clueFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-clue-float {
+  animation: clueFloat 2.4s steps(10, end) infinite;
+}
+
+/* Porthole caustic shimmer */
+@keyframes causticDrift {
+  0%, 100% { transform: translateX(0px) skewX(-6deg); opacity: 0.34; }
+  50% { transform: translateX(14px) skewX(6deg); opacity: 0.52; }
+}
+
+.animate-caustic {
+  animation: causticDrift 5.5s ease-in-out infinite;
+}
+
+/* Soup steam curl */
+@keyframes steamRise {
+  0% { transform: translateY(6px) scale(0.85); opacity: 0; }
+  35% { opacity: 0.72; }
+  100% { transform: translateY(-22px) scale(1.15); opacity: 0; }
+}
+
+.animate-steam {
+  animation: steamRise 2.4s steps(14, end) infinite;
+}
+
+/* 1-frame white impact flash */
+@keyframes hitFlash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.animate-hit-flash {
+  animation: hitFlash 110ms linear forwards;
+}
+
+/* Wooden plaque gentle swing on title */
+@keyframes plaqueSwing {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+.animate-plaque-swing {
+  transform-origin: top center;
+  animation: plaqueSwing 4.2s steps(16, end) infinite;
+}
+
+/* SVG-safe bouncy pop-in for countable treats (nested inside translate(x,y) parent) */
+@keyframes treatPop {
+  0% { transform: scale(0.2); opacity: 0; }
+  65% { transform: scale(1.16); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-treat-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: treatPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-idle-breath,
+  .animate-clue-float,
+  .animate-caustic,
+  .animate-steam,
+  .animate-plaque-swing {
+    animation: none !important;
+  }
+}
